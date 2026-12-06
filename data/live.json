@@ -1,12 +1,11 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "open_prs": 10,
   "merged_prs": 14,
   "public_repos": 33,
   "release": "v0.1.1",
   "last_push": "tupte-sen \u00b7 2026-12-03",
   "weeks": [
-    0,
     0,
     0,
     0,
@@ -31,7 +30,8 @@
     26,
     14,
     2,
-    109
+    109,
+    0
   ],
   "total": 312
 }
