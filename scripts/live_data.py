@@ -60,15 +60,18 @@ def main() -> None:
     if repo:
         d["last_push"] = f"{repo['name']} · {repo['pushed_at'][:10]}"
     q = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{
-          totalContributions weeks{contributionDays{contributionCount}}}}}}"""
+          totalContributions weeks{contributionDays{date contributionCount}}}}}}"""
     cal = api("https://api.github.com/graphql", {"query": q, "variables": {"login": USER}})
     cal = cal["data"]["user"]["contributionsCollection"]["contributionCalendar"]
     weeks = [sum(day["contributionCount"] for day in w["contributionDays"]) for w in cal["weeks"]]
     d["weeks"] = weeks[-WEEKS:]
     d["total"] = cal["totalContributions"]
+    d["calendar"] = [{"start": w["contributionDays"][0]["date"],
+                      "days": [day["contributionCount"] for day in w["contributionDays"]]}
+                     for w in cal["weeks"]]
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(d, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({k: v for k, v in d.items() if k != "weeks"}))
+    print(json.dumps({k: v for k, v in d.items() if k not in ("weeks", "calendar")}))
 
 
 if __name__ == "__main__":

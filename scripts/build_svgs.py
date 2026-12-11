@@ -467,6 +467,110 @@ def live_card(d: dict) -> str:
 
 
 # --------------------------------------------------------------------------
+# Contribution landscape (refreshed daily with the live card)
+# --------------------------------------------------------------------------
+MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+
+
+def _simplify(pts, tol=0.08):
+    """Drop points that sit on a straight line with their neighbours."""
+    out = [pts[0]]
+    for i in range(1, len(pts) - 1):
+        (x0, y0), (x1, y1), (x2, y2) = out[-1], pts[i], pts[i + 1]
+        if abs((y2 - y0) * (x1 - x0) / (x2 - x0) + y0 - y1) > tol:
+            out.append(pts[i])
+    out.append(pts[-1])
+    return out
+
+
+def landscape(d: dict) -> str:
+    """A year of contributions drawn as ridge lines: one line per week,
+    oldest at the back. Every peak is one day; its height is the count."""
+    W, H = 1280, 440
+    cal = d.get("calendar") or []
+    gdefs, guse = grain("gk", 0.1)
+    gdefs = ANIM_CSS + gdefs + (
+        "<style>.r{stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw 1.8s cubic-bezier(.4,0,.2,1) forwards}"
+        "@media (prefers-reduced-motion:reduce){.r{stroke-dashoffset:0;animation:none}}</style>")
+    b = [f'<rect width="{W}" height="{H}" fill="{BLUE}"/>']
+    n = len(cal)
+    x0, x1 = 120, W - 70
+    y_back, y_front = 120, H - 92
+    hmax = 150
+    cmax = max((c for w in cal for c in w["days"]), default=1) or 1
+    rows = []
+    for i, wk in enumerate(cal):
+        t = i / max(1, n - 1)                       # 0 = oldest (back), 1 = newest (front)
+        base = y_back + (y_front - y_back) * t
+        shrink = (1 - t) * 0.10                     # back rows a little narrower: depth
+        xa = x0 + (x1 - x0) * shrink / 2
+        xb = x1 - (x1 - x0) * shrink / 2
+        span = xb - xa
+        rnd = random.Random(1000 + i)
+        peaks = []
+        for k, c in enumerate(wk["days"]):
+            if c <= 0:
+                continue
+            a = hmax * (0.35 + 0.65 * t) * math.log1p(c) / math.log1p(cmax)
+            cx = xa + span * (k + 0.15 + 0.7 * rnd.random()) / 7
+            s = span * (0.012 + 0.03 * math.sqrt(c / cmax))
+            peaks.append((a, cx, s))
+        ph = [rnd.uniform(0, 6.3) for _ in range(3)]
+        pts = []
+        steps = 220
+        for j in range(steps + 1):
+            u = j / steps
+            x = xa + span * u
+            env = math.sin(math.pi * u) ** 0.6     # lines rest flat at both ends
+            hill = sum(a * math.exp(-((x - cx) / s) ** 2) for a, cx, s in peaks)
+            ripple = (math.sin(u * 23 + ph[0]) + 0.6 * math.sin(u * 41 + ph[1]) + 0.4 * math.sin(u * 67 + ph[2])) * 0.9
+            pts.append((x, base - env * (hill + ripple + 1.2)))
+        pts = _simplify(pts)
+        line = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
+        rows.append((line, base, xa, xb, peaks, wk))
+    for i, (line, base, xa, xb, peaks, wk) in enumerate(rows):
+        b.append(f'<path d="{line}L{xb:.1f} {H}L{xa:.1f} {H}Z" fill="{BLUE}"/>')
+        sw = 0.7 + 0.9 * i / max(1, n - 1)
+        b.append(f'<path class="r" pathLength="1" style="animation-delay:{0.15 + i * 0.045:.2f}s" d="{line}" '
+                 f'fill="none" stroke="{INK}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>')
+    # month ticks along the depth axis
+    last = None
+    for i, (line, base, xa, xb, peaks, wk) in enumerate(rows):
+        m = int(wk["start"][5:7])
+        if m != last and i > 0:
+            b.append(f'<path d="M{xa - 30:.1f} {base:.1f}H{xa - 8:.1f}" stroke="{INK}" stroke-width="1" opacity="0.8"/>')
+            s, _ = text(MONTHS[m - 1], xa - 38, base - 4, 8, 5, 2.6, 1.1, INK_DIM, "end"); b.append(s)
+        last = m
+    # mark the busiest week
+    if rows:
+        bi = max(range(n), key=lambda i: sum(rows[i][5]["days"]))
+        line, base, xa, xb, peaks, wk = rows[bi]
+        if peaks:
+            a, cx, s = max(peaks)
+            py = base - a
+            lx, ly = cx + 90, y_back - 52
+            b.append(f'<path d="M{cx:.1f} {py - 8:.1f}L{cx + 30:.1f} {ly + 14:.1f}H{lx - 6:.1f}" fill="none" stroke="{INK}" stroke-width="1"/>')
+            b.append(f'<circle cx="{cx:.1f}" cy="{py - 8:.1f}" r="3.2" fill="{BLUE}" stroke="{INK}" stroke-width="1.4"/>')
+            s1, _ = text(f"BUSIEST WEEK · {sum(wk['days'])}", lx, ly + 2, 9, 5.8, 3, 1.3); b.append(s1)
+            s2, _ = text(wk["start"].replace("-", "."), lx, ly + 18, 8, 5, 2.8, 1, INK_DIM); b.append(s2)
+    b.append(frame(W, H, 12, 1))
+    s, _ = text("FIG. 03 — A YEAR OF WORK, AS A LANDSCAPE", 36, 34, 9, 5.8, 3, 1.3); b.append(s)
+    s, _ = text(f"{d.get('total', 0)} CONTRIBUTIONS · UPDATED {d['updated']}", W - 36, 34, 9, 5.8, 3, 1.1, INK, "end"); b.append(s)
+    b.append(f'<path d="M34 58H{W - 34}" stroke="{INK}" stroke-width="0.9" opacity="0.55"/>')
+    b.append(f'<rect x="0" y="{H - 52}" width="{W}" height="52" fill="{BLUE}"/>')
+    b.append(frame(W, H, 12, 1))
+    b.append(f'<path d="M34 {H - 50}H{W - 34}" stroke="{INK}" stroke-width="0.9" opacity="0.55"/>')
+    s, _ = text("EACH LINE IS A WEEK · EACH PEAK IS A DAY · OLDEST AT THE BACK", 36, H - 35, 8.5, 5.4, 2.8, 1.2); b.append(s)
+    s, _ = text("NOW →", W - 36, H - 35, 8.5, 5.4, 2.8, 1.2, INK, "end"); b.append(s)
+    b.append(guse)
+    return svg(W, H, "A year of contributions as a landscape",
+               f"Engraved ridge-line landscape on electric blue: each of the last {n} weeks is one line, oldest at the back, "
+               f"and every day with contributions rises as a peak. {d.get('total', 0)} contributions in the last year; "
+               f"refreshed daily by GitHub Actions.",
+               "".join(b), gdefs)
+
+
+# --------------------------------------------------------------------------
 # Project cards
 # --------------------------------------------------------------------------
 def card(num, name_lines, kicker, lines, tags, motif, title, desc) -> str:
@@ -565,7 +669,10 @@ def main() -> None:
     live = OUT.parent / "data" / "live.json"
     if live.exists():
         import json
-        (OUT / "live.svg").write_text(live_card(json.loads(live.read_text(encoding="utf-8"))), encoding="utf-8")
+        data = json.loads(live.read_text(encoding="utf-8"))
+        (OUT / "live.svg").write_text(live_card(data), encoding="utf-8")
+        if data.get("calendar"):
+            (OUT / "landscape.svg").write_text(landscape(data), encoding="utf-8")
     for p in sorted(OUT.glob("*.svg")):
         print(f"{p.name:28} {p.stat().st_size / 1024:6.1f} KB")
 
