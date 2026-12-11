@@ -336,80 +336,155 @@ def _ellipse_pts(cx, cy, rx, ry, rot_deg, n=72):
     return pts
 
 
-def header() -> str:
+# Camera timeline for the header (seconds). The poster holds, the camera
+# flies into the planet, circles it while notes appear, then pulls back.
+CAM_DUR, CAM_BEGIN = 30, "1.5s"
+EASE = ".6 0 .3 1"
+
+
+def _anim(attr, values, times, kind=None, additive=False, extra=""):
+    vals = ";".join(str(v) for v in values)
+    kt = ";".join(f"{t:.4f}".rstrip("0").rstrip(".") if t not in (0, 1) else str(t) for t in times)
+    ks = ";".join([EASE] * (len(times) - 1))
+    common = (f'values="{vals}" keyTimes="{kt}" calcMode="spline" keySplines="{ks}" '
+              f'dur="{CAM_DUR}s" begin="{CAM_BEGIN}" repeatCount="indefinite"{extra}')
+    if kind:
+        add = ' additive="sum"' if additive else ""
+        return f'<animateTransform attributeName="transform" type="{kind}" {common}{add}/>'
+    return f'<animate attributeName="{attr}" {common}/>'
+
+
+# when the camera is in (fractions of the cycle)
+Z_IN0, Z_IN1, Z_OUT0, Z_OUT1 = 0.10, 0.20, 0.86, 0.96
+
+NOTES_LEFT = [
+    ("01 · AI AGENTS", "RUNS AND ORCHESTRATES CODING AGENTS", "CLAUDE CODE · CODEX · HERMES · GEMINI"),
+    ("02 · MCP + AGENT HARNESSES", "BUILDS MCP SERVERS AND AGENT LOOPS", "LANGGRAPH · CODE GRAPHS · GIT MEMORY"),
+    ("03 · EVALS", "BENCHMARKS MODELS SIDE BY SIDE", "RETRIEVAL RECALL · 5-MODEL 3D TEST"),
+]
+NOTES_RIGHT = [
+    ("04 · OPEN SOURCE", "{open} PRS IN REVIEW · {merged} MERGED", "HERMES AGENT · LITELLM · COOKBOOK"),
+    ("05 · MEMORY FOR AI", "SECOND BRAIN: AN OBSIDIAN VAULT", "CLAUDE READS AND UPDATES EVERY SESSION"),
+    ("06 · SHIPS APPS", "WINDOWS C#/WPF · ANDROID FLUTTER", "AI VIDEO WEBSITES WITH GOOGLE FLOW"),
+]
+
+
+def header(live: dict | None = None) -> str:
+    import datetime as _dt
+    live = live or {}
     W, H = 1280, 460
     gdefs, guse = grain("gr")
     gdefs = ANIM_CSS + gdefs
     b = [f'<rect width="{W}" height="{H}" fill="{BLUE}"/>']
     cx, cy, r = 1000, 236, 128
     px = round(W * 0.56)
-    gdefs += f'<clipPath id="panel"><rect x="{px}" y="67" width="{W - 44 - px}" height="{H - 64 - 67}"/></clipPath>'
+    # zoomed-in target: planet centred, scaled up
+    S, TX, TY = 1.3, 640, 232
+    tx, ty = TX - cx * S, TY - cy * S
+    T = [0, Z_IN0, Z_IN1, Z_OUT0, Z_OUT1, 1]
+    gdefs += (f'<clipPath id="cam"><rect y="67" height="{H - 64 - 67}" x="{px}" width="{W - 44 - px}">'
+              + _anim("x", [px, px, 44, 44, px, px], T) + _anim("width", [W - 44 - px, W - 44 - px, W - 88, W - 88, W - 44 - px, W - 44 - px], T)
+              + '</rect></clipPath>')
     gdefs += f'<clipPath id="ball"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>'
-    # slowly turning light behind the sphere
-    b.append('<g clip-path="url(#panel)"><g>')
-    b.append(rays(cx, cy, r + 14, 900, 120, 0.7, INK, 0.22))
-    b.append(rays(cx, cy, r + 14, r + 46, 240, 0.9, INK, 0.7))
-    b.append(f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="240s" repeatCount="indefinite"/></g>')
-    b.append(f'<circle cx="{cx}" cy="{cy}" r="{r + 6}" fill="{BLUE}"/>')
+
+    art = []
+    art.append('<g>')
+    art.append(rays(cx, cy, r + 14, 900, 120, 0.7, INK, 0.22))
+    art.append(rays(cx, cy, r + 14, r + 46, 240, 0.9, INK, 0.7))
+    art.append(f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="240s" repeatCount="indefinite"/></g>')
+    art.append(f'<circle cx="{cx}" cy="{cy}" r="{r + 6}" fill="{BLUE}"/>')
     orbit = _ellipse_pts(cx, cy, r + 92, (r + 92) * 0.3, -18)
     od = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y, _ in orbit) + "Z"
-    b.append(f'<path d="{od}" fill="none" stroke="{INK}" stroke-width="1" opacity="0.85"/>')
-    b.append(f'<circle cx="{cx}" cy="{cy}" r="{r + 64}" fill="none" stroke="{INK}" stroke-width="0.8" stroke-dasharray="2 5" opacity="0.8">'
-             f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="-360 {cx} {cy}" dur="90s" repeatCount="indefinite"/></circle>')
-    b.append('</g>')
-    b.append(f'<path d="M{px} 66V{H - 64}" stroke="{INK}" stroke-width="1" opacity="0.55"/>')
-    b.append(engraved_sphere(cx, cy, r))
-    b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{INK}" stroke-width="1.4"/>')
-    # spinning meridians: rx = r*|sin(theta + phase)|
+    art.append(f'<path d="{od}" fill="none" stroke="{INK}" stroke-width="1" opacity="0.85"/>')
+    art.append(f'<circle cx="{cx}" cy="{cy}" r="{r + 64}" fill="none" stroke="{INK}" stroke-width="0.8" stroke-dasharray="2 5" opacity="0.8">'
+               f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="-360 {cx} {cy}" dur="90s" repeatCount="indefinite"/></circle>')
+    art.append(engraved_sphere(cx, cy, r))
+    art.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{INK}" stroke-width="1.4"/>')
     n = 24
     for k in range(4):
         ph = math.pi * k / 4
         vals = ";".join(f"{r * abs(math.sin(math.pi * i / n + ph)):.1f}" for i in range(n + 1))
-        b.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{r * abs(math.sin(ph)):.1f}" ry="{r}" fill="none" stroke="{INK}" stroke-width="0.7" opacity="0.6">'
-                 f'<animate attributeName="rx" values="{vals}" dur="18s" repeatCount="indefinite"/></ellipse>')
-    # light sweep across the sphere
-    b.append(f'<g clip-path="url(#ball)"><rect x="{cx - r}" y="{cy - r}" width="{2 * r}" height="1.4" fill="{INK}" opacity="0.7">'
-             f'<animate attributeName="y" values="{cy - r};{cy + r}" dur="6s" repeatCount="indefinite"/>'
-             f'<animate attributeName="opacity" values="0;0.8;0.8;0" keyTimes="0;0.1;0.9;1" dur="6s" repeatCount="indefinite"/></rect></g>')
-    # orbiting token (hidden while behind the sphere)
+        art.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{r * abs(math.sin(ph)):.1f}" ry="{r}" fill="none" stroke="{INK}" stroke-width="0.7" opacity="0.6">'
+                   f'<animate attributeName="rx" values="{vals}" dur="18s" repeatCount="indefinite"/></ellipse>')
+    art.append(f'<g clip-path="url(#ball)"><rect x="{cx - r}" y="{cy - r}" width="{2 * r}" height="1.4" fill="{INK}" opacity="0.7">'
+               f'<animate attributeName="y" values="{cy - r};{cy + r}" dur="6s" repeatCount="indefinite"/>'
+               f'<animate attributeName="opacity" values="0;0.8;0.8;0" keyTimes="0;0.1;0.9;1" dur="6s" repeatCount="indefinite"/></rect></g>')
     ops = []
     for x, y, t in orbit:
         behind = math.sin(t) < 0 and math.hypot(x - cx, y - cy) < r + 4
         ops.append("0" if behind else "1")
     lbl, _ = text("TOKEN", 12, 10, 6, 3.8, 2, 1)
-    b.append(f'<g><circle r="7" fill="{BLUE}" stroke="{INK}" stroke-width="1.6"/><circle r="2.2" fill="{INK}"/>'
-             f'<path d="M6 6L11 10" stroke="{INK}" stroke-width="0.8"/>{lbl}'
-             f'<animateMotion dur="16s" repeatCount="indefinite" path="{od}"/>'
-             f'<animate attributeName="opacity" values="{";".join(ops)}" dur="16s" repeatCount="indefinite"/></g>')
+    art.append(f'<g><circle r="7" fill="{BLUE}" stroke="{INK}" stroke-width="1.6"/><circle r="2.2" fill="{INK}"/>'
+               f'<path d="M6 6L11 10" stroke="{INK}" stroke-width="0.8"/>{lbl}'
+               f'<animateMotion dur="16s" repeatCount="indefinite" path="{od}"/>'
+               f'<animate attributeName="opacity" values="{";".join(ops)}" dur="16s" repeatCount="indefinite"/></g>')
     cap, _ = text("FIG. 01 — LOCAL FIRST", cx, cy + r + 104, 8, 5, 2.6, 1.1, INK, "middle")
-    b.append(cap)
+    art.append(cap)
+    # camera: fly in (translate + scale), then circle the planet (slow roll + drift)
+    cam = (_anim(None, ["0 0", "0 0", f"{tx:.1f} {ty:.1f}", f"{tx:.1f} {ty:.1f}", "0 0", "0 0"], T, "translate")
+           + _anim(None, [1, 1, S, S, 1, 1], T, "scale", True)
+           + _anim(None, [f"0 {cx} {cy}", f"0 {cx} {cy}", f"-7 {cx} {cy}", f"7 {cx} {cy}", f"0 {cx} {cy}", f"0 {cx} {cy}"],
+                   T, "rotate", True))
+    b.append(f'<g clip-path="url(#cam)"><g>{"".join(art)}{cam}</g></g>')
 
-    b.append(frame(W, H))
-    s, _ = text("CEMIL CAN ÖZ", 44, 42, 10, 6.4, 3.4, 1.4); b.append(s)
-    s, _ = text("COMPUTER ENGINEERING · TR / EN", 44 + 160, 42, 10, 6.4, 3.4, 1.1, INK_DIM); b.append(s)
-    lw = text_width("LIVE / 2026.11", 6.4, 3.4)
-    b.append(f'<rect class="pulse" x="{W - 44 - lw - 18:.1f}" y="43" width="8" height="8" fill="{INK}"/>')
-    s, _ = text("LIVE / 2026.11", W - 44, 42, 10, 6.4, 3.4, 1.1, INK, "end"); b.append(s)
-    b.append(f'<path d="M44 66H{W - 44}" stroke="{INK}" stroke-width="1" opacity="0.55"/>')
+    # notes that appear around the planet while the camera circles it
+    R = r * S
+    hud = []
+    fmt = {"open": f"{live.get('open_prs', 0):02d}", "merged": f"{live.get('merged_prs', 0):02d}"}
+    for side, notes in (("L", NOTES_LEFT), ("R", NOTES_RIGHT)):
+        for k, (t1, l2, l3) in enumerate(notes):
+            idx = k + (0 if side == "L" else 3)
+            y = 112 + k * 108
+            ax = 352 if side == "L" else W - 352
+            anchor = "end" if side == "L" else "start"
+            ang = math.atan2(y + 14 - TY, ax - TX)
+            ex, ey = TX + math.cos(ang) * (R + 6), TY + math.sin(ang) * (R + 6)
+            kx = ax + (10 if side == "L" else -10)
+            g = [f'<path d="M{kx:.1f} {y + 14:.1f}L{ex:.1f} {ey:.1f}" stroke="{INK}" stroke-width="0.9" stroke-dasharray="3 3"/>',
+                 f'<rect x="{ex - 3:.1f}" y="{ey - 3:.1f}" width="6" height="6" fill="{BLUE}" stroke="{INK}" stroke-width="1.3"/>']
+            bw = max(text_width(t1, 6.4, 3.4), text_width(l2.format(**fmt), 5.2, 2.8), text_width(l3.format(**fmt), 5.2, 2.8)) + 20
+            bx = ax - bw + 10 if side == "L" else ax - 10
+            g.append(f'<rect x="{bx:.1f}" y="{y - 10}" width="{bw:.1f}" height="68" fill="{BLUE}" opacity=".92"/>')
+            s1, _ = text(t1, ax, y, 10, 6.4, 3.4, 1.5, INK, anchor)
+            s2, _ = text(l2.format(**fmt), ax, y + 24, 8, 5.2, 2.8, 1.1, INK, anchor)
+            s3, _ = text(l3.format(**fmt), ax, y + 40, 8, 5.2, 2.8, 1.1, INK_DIM, anchor)
+            g += [s1, s2, s3]
+            a0 = Z_IN1 + 0.02 + idx * 0.035
+            hud.append(f'<g opacity="0">{"".join(g)}'
+                       + _anim("opacity", [0, 0, 1, 1, 0, 0], [0, a0, a0 + 0.02, Z_OUT0 - 0.02, Z_OUT0, 1]) + '</g>')
+    b.append("".join(hud))
 
-    # headline that writes itself
+    # the poster face: fades out while the camera is in
+    poster = [f'<path d="M{px} 66V{H - 64}" stroke="{INK}" stroke-width="1" opacity="0.55"/>']
     y0, hh, gw, tr, sw = 88, 84, 47, 14, 2.6
     end_x = 0
     for i, line in enumerate(["BUILD", "USEFUL", "THINGS."]):
         s, adv = text(line, 50, y0 + i * (hh + 20), hh, gw, tr, sw)
         s = s.replace('<path d=', f'<path class="w w{i + 1}" pathLength="1" d=', 1).replace('<g fill=', '<g class="fade" fill=')
-        b.append(s)
+        poster.append(s)
         end_x = 50 + adv
-    b.append(f'<rect class="caret" x="{end_x + 16:.1f}" y="{y0 + 2 * (hh + 20) + hh - 6}" width="22" height="6" fill="{INK}"/>')
+    poster.append(f'<rect class="caret" x="{end_x + 16:.1f}" y="{y0 + 2 * (hh + 20) + hh - 6}" width="22" height="6" fill="{INK}"/>')
     for i, nn in enumerate(["01", "02", "03"]):
         s, _ = text(nn, 30, y0 + i * (hh + 20) + 2, 8, 5, 2, 1, INK_DIM, "middle")
-        b.append(s)
+        poster.append(s)
+    b.append(f'<g>{"".join(poster)}' + _anim("opacity", [1, 1, 0, 0, 1, 1], [0, Z_IN0 - 0.01, Z_IN0 + 0.04, Z_OUT1 - 0.05, Z_OUT1, 1]) + '</g>')
+
+    b.append(frame(W, H))
+    s, _ = text("CEMIL CAN ÖZ", 44, 42, 10, 6.4, 3.4, 1.4); b.append(s)
+    s, _ = text("COMPUTER ENGINEERING · TR / EN", 44 + 160, 42, 10, 6.4, 3.4, 1.1, INK_DIM); b.append(s)
+    stamp = "LIVE / " + _dt.date.today().strftime("%Y.%m")
+    lw = text_width(stamp, 6.4, 3.4)
+    b.append(f'<rect class="pulse" x="{W - 44 - lw - 18:.1f}" y="43" width="8" height="8" fill="{INK}"/>')
+    s, _ = text(stamp, W - 44, 42, 10, 6.4, 3.4, 1.1, INK, "end"); b.append(s)
+    b.append(f'<path d="M44 66H{W - 44}" stroke="{INK}" stroke-width="1" opacity="0.55"/>')
     b.append(f'<path d="M44 {H - 64}H{W - 44}" stroke="{INK}" stroke-width="1" opacity="0.55"/>')
     s, _ = text("C# · .NET · WPF · SQLITE · PYTHON · JAVASCRIPT · KOTLIN", 44, H - 48, 10, 6.4, 3.4, 1.2); b.append(s)
     s, _ = text("LOCAL TOOLS FOR AI-ASSISTED WORK →", W - 44, H - 48, 10, 6.4, 3.4, 1.2, INK, "end"); b.append(s)
     b.append(guse)
     return svg(W, H, "Cemil Can Öz — Build useful things.",
-               "Animated electric blue poster: the tall thin headline 'Build useful things.' writes itself beside an engraved sphere that spins, with turning rays and an orbiting token.",
+               "Animated electric blue poster: 'Build useful things.' writes itself beside an engraved spinning planet. "
+               "Then the camera flies into the planet and circles it while six skills appear around it: running AI coding agents, "
+               "building MCP servers and agent harnesses, model evals, open source, memory systems for AI and shipping apps.",
                "".join(b), gdefs)
 
 
@@ -652,7 +727,10 @@ def footer() -> str:
 
 def main() -> None:
     OUT.mkdir(exist_ok=True)
-    (OUT / "header.svg").write_text(header(), encoding="utf-8")
+    live_path = OUT.parent / "data" / "live.json"
+    import json as _json
+    live_d = _json.loads(live_path.read_text(encoding="utf-8")) if live_path.exists() else {}
+    (OUT / "header.svg").write_text(header(live_d), encoding="utf-8")
     (OUT / "card-codex-history.svg").write_text(card(
         "01", ["CODEX", "HISTORY"], "WINDOWS · RELEASED",
         ["SEARCH YOUR CODEX SESSIONS, TOKENS AND", "ESTIMATED API COSTS — ON YOUR MACHINE."],
