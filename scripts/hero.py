@@ -13,7 +13,8 @@ import math
 import random
 from pathlib import Path
 
-from build_svgs import INK, engraved_sphere, grain, rays, svg, text, text_width, _simplify
+from build_svgs import engraved_sphere, grain, rays, svg, text, text_width, _simplify
+from world import THEMES
 
 ROOT = Path(__file__).resolve().parent.parent
 W, H = 1280, 640
@@ -50,10 +51,12 @@ CSS = (
 )
 
 
-def hero(d: dict) -> str:
+def hero(d: dict, pal: dict) -> str:
+    INK, DIM = pal["ink"], pal["dim"]
+    SKY_TOP, SKY_MID, SKY_LOW, DEEP = pal["top"], pal["mid"], pal["low"], pal["deep"]
     cal = d.get("calendar") or []
     n = len(cal)
-    gdefs, guse = grain("gh", 0.12)
+    gdefs, guse = grain("gh", 0.12 if pal["name"] == "dark" else 0.05)
     defs = CSS + gdefs + (
         f'<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0" stop-color="{SKY_TOP}"/><stop offset=".55" stop-color="{SKY_MID}"/>'
@@ -88,7 +91,7 @@ def hero(d: dict) -> str:
            f'<g class="spin" style="transform-origin:{cx}px {cy}px">{rays(cx, cy, r + 16, r * 2.9, 144, 0.7, INK, 0.3)}'
            f'{rays(cx, cy, r + 16, r + 40, 288, 0.8, INK, 0.65)}</g>',
            f'<circle cx="{cx}" cy="{cy}" r="{r + 6}" fill="{SKY_MID}"/>',
-           engraved_sphere(cx, cy, r, 4.0, seed=5),
+           engraved_sphere(cx, cy, r, 4.0, seed=5, color=INK),
            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{INK}" stroke-width="1.4"/>']
     b.append(f'<g class="rise">{"".join(sun)}</g>')
 
@@ -165,15 +168,15 @@ def hero(d: dict) -> str:
                      f'<path d="M{pcx:.1f} {py:.1f}L{lx + 10:.1f} {ly + 10:.1f}" fill="none" stroke="{INK}" stroke-width="1"/>'
                      f'<circle cx="{pcx:.1f}" cy="{py:.1f}" r="3.4" fill="{DEEP}" stroke="{INK}" stroke-width="1.5"/>')
             s1, _ = text(l1, lx, ly - 2, 8.5, 5.4, 2.8, 1.3, INK, "end")
-            s2, _ = text(l2, lx, ly + 14, 7.5, 4.8, 2.6, 1, "#AFC0FF", "end")
+            s2, _ = text(l2, lx, ly + 14, 7.5, 4.8, 2.6, 1, DIM, "end")
             b.append(s1 + s2 + "</g>")
 
     # top and bottom bars
     b.append(f'<rect x="0" y="{H - 56}" width="{W}" height="56" fill="{DEEP}"/>')
     b.append(f'<path d="M36 {H - 56}H{W - 36}" stroke="{INK}" stroke-width="0.9" opacity="0.5"/>')
-    s, _ = text("BUILD USEFUL THINGS.", 36, H - 38, 14, 9, 4.4, 1.6); b.append(s)
-    s, _ = text("C# · .NET · WPF · PYTHON · JS · KOTLIN — LOCAL TOOLS FOR AI-ASSISTED WORK", W - 36, H - 35, 8.5, 5.4, 2.8, 1.1, "#AFC0FF", "end"); b.append(s)
-    s, _ = text("COMPUTER ENGINEERING · TR / EN", 36, 30, 9, 5.8, 3, 1.2); b.append(s)
+    s, _ = text("BUILD USEFUL THINGS.", 36, H - 38, 14, 9, 4.4, 1.6, INK); b.append(s)
+    s, _ = text("C# · .NET · WPF · PYTHON · JS · KOTLIN — LOCAL TOOLS FOR AI-ASSISTED WORK", W - 36, H - 35, 8.5, 5.4, 2.8, 1.1, DIM, "end"); b.append(s)
+    s, _ = text("COMPUTER ENGINEERING · TR / EN", 36, 30, 9, 5.8, 3, 1.2, INK); b.append(s)
     lbl = f"{d.get('total', 0)} CONTRIBUTIONS · {n} WEEKS · UPDATED {d['updated']}"
     lw = text_width(lbl, 5.8, 3)
     b.append(f'<rect class="pulse" x="{W - 36 - lw - 16:.1f}" y="31" width="7" height="7" fill="{INK}"/>')
@@ -188,9 +191,11 @@ def hero(d: dict) -> str:
 
 def main() -> None:
     d = json.loads((ROOT / "data" / "live.json").read_text(encoding="utf-8"))
-    out = ROOT / "assets" / "hero.svg"
-    out.write_text(hero(d), encoding="utf-8")
-    print(f"hero.svg {out.stat().st_size / 1024:.1f} KB")
+    for pal in THEMES:
+        out = ROOT / "assets" / ("light" if pal["name"] == "light" else "") / "hero.svg"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(hero(d, pal), encoding="utf-8")
+        print(f"{pal['name']:5} hero.svg {out.stat().st_size / 1024:.1f} KB")
 
 
 if __name__ == "__main__":

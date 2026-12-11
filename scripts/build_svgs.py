@@ -234,7 +234,7 @@ def _path(pts, radii, closed) -> str:
 # --------------------------------------------------------------------------
 # Engraving helpers
 # --------------------------------------------------------------------------
-def engraved_sphere(cx, cy, r, spacing=4.2, light=(-0.55, -0.6, 0.58), seed=3) -> str:
+def engraved_sphere(cx, cy, r, spacing=4.2, light=(-0.55, -0.6, 0.58), seed=3, color=INK) -> str:
     """Horizontal hatch lines whose weight follows Lambert shading."""
     lx, ly, lz = light
     ln = math.sqrt(lx * lx + ly * ly + lz * lz)
@@ -265,7 +265,7 @@ def engraved_sphere(cx, cy, r, spacing=4.2, light=(-0.55, -0.6, 0.58), seed=3) -
     for wgt, d in segs:
         buckets.setdefault(round(wgt * 4) / 4, []).append(d)
     return "".join(
-        f'<path d="{"".join(ds)}" stroke="{INK}" stroke-width="{w}" fill="none"/>'
+        f'<path d="{"".join(ds)}" stroke="{color}" stroke-width="{w}" fill="none"/>'
         for w, ds in sorted(buckets.items()) if w > 0)
 
 
@@ -295,12 +295,12 @@ def svg(w, h, title, desc, body, defs="") -> str:
             f'<defs>{defs}</defs>{body}</svg>\n')
 
 
-def frame(w, h, inset=14, sw=1.2) -> str:
+def frame(w, h, inset=14, sw=1.2, color=INK) -> str:
     """Thin cream frame with corner ticks."""
     t = 10
-    b = f'<rect x="{inset}" y="{inset}" width="{w - 2 * inset}" height="{h - 2 * inset}" fill="none" stroke="{INK}" stroke-width="{sw}" opacity="0.55"/>'
+    b = f'<rect x="{inset}" y="{inset}" width="{w - 2 * inset}" height="{h - 2 * inset}" fill="none" stroke="{color}" stroke-width="{sw}" opacity="0.55"/>'
     for x, y, sx, sy in [(inset, inset, 1, 1), (w - inset, inset, -1, 1), (inset, h - inset, 1, -1), (w - inset, h - inset, -1, -1)]:
-        b += f'<path d="M{x} {y + sy * t * 2}V{y}H{x + sx * t * 2}" stroke="{INK}" stroke-width="{sw * 2.2}" fill="none"/>'
+        b += f'<path d="M{x} {y + sy * t * 2}V{y}H{x + sx * t * 2}" stroke="{color}" stroke-width="{sw * 2.2}" fill="none"/>'
     return b
 
 
@@ -731,26 +731,11 @@ def main() -> None:
     import json as _json
     live_d = _json.loads(live_path.read_text(encoding="utf-8")) if live_path.exists() else {}
     (OUT / "header.svg").write_text(header(live_d), encoding="utf-8")
-    (OUT / "card-codex-history.svg").write_text(card(
-        "01", ["CODEX", "HISTORY"], "WINDOWS · RELEASED",
-        ["SEARCH YOUR CODEX SESSIONS, TOKENS AND", "ESTIMATED API COSTS — ON YOUR MACHINE."],
-        ["C#", ".NET", "WPF", "SQLITE"], motif_history(),
-        "Codex History", "Project card: Codex History, a Windows app to explore Codex sessions, tokens and estimated API costs locally."),
-        encoding="utf-8")
-    (OUT / "card-tokenbar.svg").write_text(card(
-        "02", ["TOKEN", "BAR"], "WINDOWS · TRAY APP",
-        ["A FLOATING BADGE FOR CODEX + CLAUDE CODE", "TOKEN USAGE. READS LOCAL LOGS, NO NETWORK."],
-        ["C#", ".NET", "TRAY", "OFFLINE"], motif_tokenbar(),
-        "TokenBar", "Project card: TokenBar, a Windows tray app that shows local AI coding agents' token usage."),
-        encoding="utf-8")
-    (OUT / "footer.svg").write_text(footer(), encoding="utf-8")
     live = OUT.parent / "data" / "live.json"
     if live.exists():
         import json
         data = json.loads(live.read_text(encoding="utf-8"))
         (OUT / "live.svg").write_text(live_card(data), encoding="utf-8")
-        if data.get("calendar"):
-            (OUT / "landscape.svg").write_text(landscape(data), encoding="utf-8")
     for p in sorted(OUT.glob("*.svg")):
         print(f"{p.name:28} {p.stat().st_size / 1024:6.1f} KB")
 

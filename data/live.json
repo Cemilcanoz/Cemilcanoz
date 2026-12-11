@@ -31,9 +31,9 @@
     13,
     3,
     109,
-    22
+    23
   ],
-  "total": 334,
+  "total": 335,
   "calendar": [
     {
       "start": "2025-12-07",
@@ -667,8 +667,220 @@
         2,
         0,
         0,
-        4
+        5
       ]
     }
-  ]
+  ],
+  "repos": {
+    "codex-history": {
+      "stars": 0,
+      "pushed": "2026-09-26",
+      "release": "v0.1.1",
+      "ci": "success",
+      "commits": 2
+    },
+    "tokenbar": {
+      "stars": 0,
+      "pushed": "2026-09-24",
+      "release": null,
+      "ci": null,
+      "commits": 8
+    },
+    "tupte-sen": {
+      "stars": 1,
+      "pushed": "2026-12-11",
+      "release": null,
+      "ci": "success",
+      "commits": 86
+    },
+    "cemo-furki-bitirme": {
+      "stars": 0,
+      "pushed": "2026-12-08",
+      "release": null,
+      "ci": null,
+      "commits": 1
+    }
+  },
+  "upstream": [
+    {
+      "repo": "BerriAI/litellm",
+      "number": 51042,
+      "state": "open"
+    },
+    {
+      "repo": "BerriAI/litellm",
+      "number": 52018,
+      "state": "open"
+    },
+    {
+      "repo": "NousResearch/hermes-agent",
+      "number": 146141,
+      "state": "open"
+    },
+    {
+      "repo": "NousResearch/hermes-agent",
+      "number": 146520,
+      "state": "open"
+    },
+    {
+      "repo": "NousResearch/hermes-agent",
+      "number": 146554,
+      "state": "open"
+    },
+    {
+      "repo": "NousResearch/hermes-agent",
+      "number": 146560,
+      "state": "open"
+    },
+    {
+      "repo": "NousResearch/hermes-agent",
+      "number": 157111,
+      "state": "open"
+    },
+    {
+      "repo": "hustle342/Solvex2026Team22",
+      "number": 18,
+      "state": "merged"
+    },
+    {
+      "repo": "hustle342/Solvex2026Team22",
+      "number": 19,
+      "state": "merged"
+    },
+    {
+      "repo": "hustle342/Solvex2026Team22",
+      "number": 26,
+      "state": "merged"
+    },
+    {
+      "repo": "hustle342/Solvex2026Team22",
+      "number": 31,
+      "state": "merged"
+    },
+    {
+      "repo": "hustle342/Solvex2026Team22",
+      "number": 34,
+      "state": "merged"
+    },
+    {
+      "repo": "hustle342/Solvex2026Team22",
+      "number": 38,
+      "state": "closed"
+    },
+    {
+      "repo": "hustle342/Solvex2026Team22",
+      "number": 39,
+      "state": "merged"
+    },
+    {
+      "repo": "hustle342/Solvex2026Team22",
+      "number": 43,
+      "state": "open"
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "number": 3864,
+      "state": "closed"
+    },
+    {
+      "repo": "openai/openai-cookbook",
+      "number": 3144,
+      "state": "open"
+    },
+    {
+      "repo": "openai/openai-cookbook",
+      "number": 3173,
+      "state": "open"
+    }
+  ],
+  "graph": {
+    "files": [
+      "README.md",
+      "bitirme/__init__.py",
+      "bitirme/__main__.py",
+      "bitirme/ajan.py",
+      "bitirme/arayuz.html",
+      "bitirme/graf.py",
+      "bitirme/mcp_sunucu.py",
+      "bitirme/motorlar.py",
+      "bitirme/saglayici.py",
+      "bitirme/sunucu.py",
+      "calistir.py",
+      "calistir_mcp.py",
+      "docs/ekran/01-uygulama.jpg",
+      "docs/ekran/02-ajan-rotasi.jpg",
+      "docs/ekran/03-rota-enerji-gorevi.jpg",
+      "docs/ekran/04-git-katmani.jpg",
+      "docs/ekran/05-git-bilgi-paneli.png",
+      "docs/ekran/06-jelly-jelly.jpg",
+      "docs/ekran/07-graf-yakin.png",
+      "graf_hafiza/__init__.py",
+      "graf_hafiza/core.py",
+      "ornekler/jelly-jelly/GECMIS.md",
+      "ornekler/jelly-jelly/README.md",
+      "ornekler/jelly-jelly/jelibon.py",
+      "ornekler/jelly-jelly/sozler.py",
+      "ornekler/jelly-jelly/static/index.html",
+      "ornekler/jelly-jelly/sunucu.py",
+      "tests/test_bitirme.py",
+      "tests/test_degisen_semboller.py",
+      "tests/test_motorlar.py",
+      "tests/veri/acp_guncelleme.jsonl",
+      "tests/veri/claude_stream.jsonl"
+    ],
+    "imports": [
+      [
+        "bitirme/__main__.py",
+        "bitirme/sunucu.py"
+      ],
+      [
+        "bitirme/ajan.py",
+        "bitirme/__init__.py"
+      ],
+      [
+        "bitirme/graf.py",
+        "graf_hafiza/__init__.py"
+      ],
+      [
+        "bitirme/graf.py",
+        "graf_hafiza/core.py"
+      ],
+      [
+        "bitirme/mcp_sunucu.py",
+        "bitirme/__init__.py"
+      ],
+      [
+        "bitirme/motorlar.py",
+        "bitirme/__init__.py"
+      ],
+      [
+        "bitirme/sunucu.py",
+        "bitirme/__init__.py"
+      ],
+      [
+        "calistir_mcp.py",
+        "bitirme/mcp_sunucu.py"
+      ],
+      [
+        "ornekler/jelly-jelly/sunucu.py",
+        "ornekler/jelly-jelly/jelibon.py"
+      ],
+      [
+        "ornekler/jelly-jelly/sunucu.py",
+        "ornekler/jelly-jelly/sozler.py"
+      ],
+      [
+        "tests/test_bitirme.py",
+        "bitirme/__init__.py"
+      ],
+      [
+        "tests/test_degisen_semboller.py",
+        "bitirme/__init__.py"
+      ],
+      [
+        "tests/test_motorlar.py",
+        "bitirme/__init__.py"
+      ]
+    ]
+  }
 }
