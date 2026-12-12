@@ -4,7 +4,7 @@ I'm Cemil, a computer engineering student. I build **local tools for AI-assisted
 
 **Now:** shipping Tüpte Sen with my team, building my graduation project, and fixing bugs upstream in Hermes Agent and LiteLLM.
 
-<sub><!--live-->336 contributions in the last year · 10 pull requests in review · 18 merged · updated 2026-12-12<!--/live--></sub>
+<sub><!--live-->340 contributions in the last year · 10 pull requests in review · 18 merged · updated 2026-12-12<!--/live--></sub>
 
 ### Work
 
@@ -31,11 +31,52 @@ I'm Cemil, a computer engineering student. I build **local tools for AI-assisted
   </tr>
 </table>
 
-### Open source
+### Lately
 
-- [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent): [exclude pinned skills from curator review](https://github.com/NousResearch/hermes-agent/pull/146141) · [null model names in the TUI picker](https://github.com/NousResearch/hermes-agent/pull/146560) · [null cron history](https://github.com/NousResearch/hermes-agent/pull/146554) · [quiet email lease notices](https://github.com/NousResearch/hermes-agent/pull/146520) · [kanban diagnostics task id](https://github.com/NousResearch/hermes-agent/pull/157111)
-- [BerriAI/litellm](https://github.com/BerriAI/litellm): [session tokens in the MCP OAuth exchange](https://github.com/BerriAI/litellm/pull/51042) · [persist cleared OAuth2 scopes](https://github.com/BerriAI/litellm/pull/52018)
-- [openai/openai-cookbook](https://github.com/openai/openai-cookbook): [Turkish document retrieval eval](https://github.com/openai/openai-cookbook/pull/3144) · [UTF-8 request files](https://github.com/openai/openai-cookbook/pull/3173)
+<table>
+  <tr>
+    <th width="40%" align="left">Pull requests upstream</th>
+    <th width="25%" align="left">Releases</th>
+    <th width="35%" align="left">Writing</th>
+  </tr>
+  <tr>
+    <td valign="top"><!--prs-->
+
+[fix(ui): persist cleared OAuth2 MCP server scopes](https://github.com/BerriAI/litellm/pull/52018)<br><sub>BerriAI/litellm · in review</sub>
+
+[fix(kanban): accept a positional task id in diagnostics](https://github.com/NousResearch/hermes-agent/pull/157111)<br><sub>NousResearch/hermes-agent · in review</sub>
+
+[Add Turkish document retrieval evaluation](https://github.com/openai/openai-cookbook/pull/3144)<br><sub>openai/openai-cookbook · in review</sub>
+
+[fix(mcp): resolve LiteLLM session tokens during OAuth token exchange (#50891)](https://github.com/BerriAI/litellm/pull/51042)<br><sub>BerriAI/litellm · in review</sub>
+
+[fix(tui): handle null model names in session picker](https://github.com/NousResearch/hermes-agent/pull/146560)<br><sub>NousResearch/hermes-agent · in review</sub>
+
+<!--/prs--></td>
+    <td valign="top"><!--releases-->
+
+[t v0.2.0](https://github.com/Cemilcanoz/t/releases/tag/v0.2.0)<br><sub>2026-10-16</sub>
+
+[codex-history v0.1.1](https://github.com/Cemilcanoz/codex-history/releases/tag/v0.1.1)<br><sub>2026-09-26</sub>
+
+<!--/releases--></td>
+    <td valign="top"><!--posts-->
+
+[clauden ilk kapatılan modeli ve onun güvenlik sınıflandırıcısı](https://medium.com/@cemilcanoz15/clauden-ilk-kapat%C4%B1lan-modeli-ve-onun-g%C3%BCvenlik-s%C4%B1n%C4%B1fland%C4%B1r%C4%B1c%C4%B1s%C4%B1-33ce4aeb948a)<br><sub>2026-07-09</sub>
+
+[Peer to Peer (P2P)](https://medium.com/@cemilcanoz15/peer-to-peer-p2p-f9c80ede86a4)<br><sub>2026-03-04</sub>
+
+[Kotlin’de Visibility Modifiers (Görünürlük Değiştiricileri) — Kim Neye Erişebilir?](https://medium.com/@cemilcanoz15/kotlinde-visibility-modifiers-g%C3%B6r%C3%BCn%C3%BCrl%C3%BCk-de%C4%9Fi%C5%9Ftiricileri-kim-neye-eri%C5%9Febilir-da87824a49c5)<br><sub>2026-02-11</sub>
+
+[Next.js ve Vercel ile Sıfırdan AI Chatbot Geliştirme Rehberi](https://medium.com/@cemilcanoz15/next-js-ve-vercel-ile-s%C4%B1f%C4%B1rdan-ai-chatbot-geli%C5%9Ftirme-rehberi-e94e69a10ebf)<br><sub>2026-02-05</sub>
+
+[Vision-Action LLM (veya yaygın adıyla Vision-Language-Action — VLA modelleri)](https://medium.com/@cemilcanoz15/vision-action-llm-veya-yayg%C4%B1n-ad%C4%B1yla-vision-language-action-vla-modelleri-91981a850320)<br><sub>2026-02-05</sub>
+
+<!--/posts--></td>
+  </tr>
+</table>
+
+<sub>These three lists refresh themselves every morning.</sub>
 
 ### Smaller experiments
 
