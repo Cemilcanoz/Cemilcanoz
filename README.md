@@ -4,7 +4,7 @@ I'm Cemil, a computer engineering student. I build **local tools for AI-assisted
 
 **Now:** shipping Tüpte Sen with my team, building my graduation project, and fixing bugs upstream in Hermes Agent and LiteLLM.
 
-<sub><!--live-->341 contributions in the last year · 10 pull requests in review · 18 merged · updated 2026-12-12<!--/live--></sub>
+<sub><!--live-->375 contributions in the last year · 10 pull requests in review · 21 merged · updated 2026-12-12<!--/live--></sub>
 
 ### Work
 
@@ -42,15 +42,15 @@ I'm Cemil, a computer engineering student. I build **local tools for AI-assisted
   <tr>
     <td valign="top"><!--prs-->
 
+[TVH-01: NFR-06 test verisi düzeltmesi ve yeniden puanlama](https://github.com/cahitdogan/emlakasistan-vv/pull/15)<br><sub>cahitdogan/emlakasistan-vv · merged</sub>
+
+[v1.1: BUG-01…09 düzeltmeleri, CR-01, retest/regresyon, sesli testler ve raporlar](https://github.com/cahitdogan/emlakasistan-vv/pull/9)<br><sub>cahitdogan/emlakasistan-vv · merged</sub>
+
+[Domain kuralları, veritabanı, randevu/aralık servisleri ve panel](https://github.com/cahitdogan/emlakasistan-vv/pull/2)<br><sub>cahitdogan/emlakasistan-vv · merged</sub>
+
 [fix(ui): persist cleared OAuth2 MCP server scopes](https://github.com/BerriAI/litellm/pull/52018)<br><sub>BerriAI/litellm · in review</sub>
 
 [fix(kanban): accept a positional task id in diagnostics](https://github.com/NousResearch/hermes-agent/pull/157111)<br><sub>NousResearch/hermes-agent · in review</sub>
-
-[Add Turkish document retrieval evaluation](https://github.com/openai/openai-cookbook/pull/3144)<br><sub>openai/openai-cookbook · in review</sub>
-
-[fix(mcp): resolve LiteLLM session tokens during OAuth token exchange (#50891)](https://github.com/BerriAI/litellm/pull/51042)<br><sub>BerriAI/litellm · in review</sub>
-
-[fix(tui): handle null model names in session picker](https://github.com/NousResearch/hermes-agent/pull/146560)<br><sub>NousResearch/hermes-agent · in review</sub>
 
 <!--/prs--></td>
     <td valign="top"><!--releases-->
