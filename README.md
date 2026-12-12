@@ -10,27 +10,19 @@ I'm Cemil, a computer engineering student. I build **local tools for AI-assisted
 
 <table>
   <tr>
-    <td width="50%" valign="top">
+    <td width="33%" valign="top">
       <a href="https://github.com/Cemilcanoz/codex-history"><img src="assets/work/codex-history.jpg" alt="Codex History running on Windows with synthetic demo data"></a>
       <br><b>Codex History</b><br>
       <sub>Search your Codex sessions, tokens and estimated API costs on your own machine. C# · WPF · SQLite</sub><br>
       <sub><a href="https://github.com/Cemilcanoz/codex-history/releases/latest">Download for Windows</a> · <a href="https://github.com/Cemilcanoz/codex-history">Source</a></sub>
     </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/Cemilcanoz/cemo-furki-bitirme"><img src="assets/work/cemo-furki-bitirme.jpg" alt="Cemo Furki Bitirme: a code graph on the left with an agent's route, the chat with the agent on the right"></a>
-      <br><b>Cemo Furki Bitirme</b><br>
-      <sub>My graduation project: gives coding agents a live code graph and git history over MCP. Python</sub><br>
-      <sub><a href="https://github.com/Cemilcanoz/cemo-furki-bitirme">Source</a></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
+    <td width="33%" valign="top">
       <a href="https://github.com/Cemilcanoz/tupte-sen"><img src="assets/work/tupte-sen.jpg" alt="Tüpte Sen: glass tubes of colored balls and photo tiles being sorted"></a>
       <br><b>Tüpte Sen</b><br>
       <sub>An offline tube-sorting puzzle you play with your own photos. Flutter, Android, a team of four.</sub><br>
       <sub><a href="https://github.com/Cemilcanoz/tupte-sen">Source</a></sub>
     </td>
-    <td width="50%" valign="top">
+    <td width="33%" valign="top">
       <a href="https://github.com/Cemilcanoz/tokenbar"><img src="assets/work/tokenbar.jpg" alt="TokenBar detail panel with example numbers"></a>
       <br><b>TokenBar</b><br>
       <sub>A Windows tray badge for Codex and Claude Code token usage. Reads local logs, no network. Numbers shown are examples.</sub><br>
