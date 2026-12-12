@@ -86,4 +86,10 @@ I'm Cemil, a computer engineering student. I build **local tools for AI-assisted
 - **[hafiza-duvar-kagidi](https://github.com/Cemilcanoz/hafiza-duvar-kagidi)**: an Obsidian link graph as a live Windows wallpaper.
 - **[uzay-benchmark](https://github.com/Cemilcanoz/uzay-benchmark)**: five models build the same 3D N-body simulation, compared side by side.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Cemilcanoz/Cemilcanoz/output/snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Cemilcanoz/Cemilcanoz/output/snake-light.svg">
+  <img alt="A cream snake eats this year's contribution squares one by one." src="https://raw.githubusercontent.com/Cemilcanoz/Cemilcanoz/output/snake-dark.svg" width="100%">
+</picture>
+
 [Medium](https://medium.com/@cemilcanoz15) · [LinkedIn](https://www.linkedin.com/in/cemil-can-%C3%B6z-3181282a6)
