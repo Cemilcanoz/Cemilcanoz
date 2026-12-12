@@ -1,4 +1,4 @@
-name: Refresh live card
+name: Refresh live line
 
 on:
   schedule:
@@ -16,18 +16,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Fetch stats and redraw SVGs
+      - name: Update the stats line in README.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python scripts/live_data.py
-          python scripts/build_svgs.py
-          python scripts/hero.py
-          python scripts/cards.py
+        run: python scripts/live_line.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data assets
-          git diff --cached --quiet || git commit -m "Refresh live card"
+          git add README.md
+          git diff --cached --quiet || git commit -m "Refresh live line"
           git push
