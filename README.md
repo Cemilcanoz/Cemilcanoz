@@ -1,4 +1,4 @@
-<a href="https://github.com/Cemilcanoz?tab=repositories"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/header.jpg"><img src="assets/header.webp" alt="Cemil Can Öz. Local tools and agent infrastructure for AI-assisted work. Agents, MCP, evals, local tools. Beside the name, two snakes drawn as a cobalt engraving breathe and blink while blue flames rise around them." width="100%"></picture></a>
+<a href="https://github.com/Cemilcanoz?tab=repositories"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/header.jpg"><img src="assets/header.webp" alt="Cemil Can Öz. Student who likes poking at how AI agents think and remember. Agents, MCP, evals, local tools. Beside the name, two snakes drawn as a cobalt engraving breathe and blink while blue flames rise around them." width="100%"></picture></a>
 
 I'm Cemil, a computer engineering student. I build **local tools for AI-assisted work** and the plumbing around coding agents: MCP servers, agent harnesses and evals.
 
