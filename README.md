@@ -4,7 +4,7 @@ I'm Cemil, a computer engineering student. I build **local tools for AI-assisted
 
 **Now:** shipping Tüpte Sen with my team, building my graduation project, and fixing bugs upstream in Hermes Agent and LiteLLM.
 
-<sub><!--live-->340 contributions in the last year · 10 pull requests in review · 18 merged · updated 2026-12-12<!--/live--></sub>
+<sub><!--live-->341 contributions in the last year · 10 pull requests in review · 18 merged · updated 2026-12-12<!--/live--></sub>
 
 ### Work
 
@@ -58,6 +58,8 @@ I'm Cemil, a computer engineering student. I build **local tools for AI-assisted
 [t v0.2.0](https://github.com/Cemilcanoz/t/releases/tag/v0.2.0)<br><sub>2026-10-16</sub>
 
 [codex-history v0.1.1](https://github.com/Cemilcanoz/codex-history/releases/tag/v0.1.1)<br><sub>2026-09-26</sub>
+
+[Agalarla_Web Genel](https://github.com/Cemilcanoz/Agalarla_Web/releases/tag/Genel)<br><sub>2025-12-23</sub>
 
 <!--/releases--></td>
     <td valign="top"><!--posts-->
