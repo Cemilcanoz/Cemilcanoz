@@ -4,7 +4,7 @@ I'm Cemil, a computer engineering student. I build **local tools for AI-assisted
 
 **Now:** shipping Tüpte Sen with my team, building my graduation project, and fixing bugs upstream in Hermes Agent and LiteLLM.
 
-<sub><!--live-->376 contributions in the last year · 9 pull requests in review · 21 merged · updated 2026-12-14<!--/live--></sub>
+<sub><!--live-->376 contributions in the last year · 9 pull requests in review · 21 merged · updated 2026-12-16<!--/live--></sub>
 
 ### Work
 
