@@ -4,7 +4,7 @@ I'm Cemil, a computer engineering student. I build **local tools for AI-assisted
 
 **Now:** shipping Tüpte Sen with my team, building my graduation project, and fixing bugs upstream in Hermes Agent and LiteLLM.
 
-<sub><!--live-->363 contributions in the last year · 11 pull requests in review · 21 merged · updated 2026-12-25<!--/live--></sub>
+<sub><!--live-->366 contributions in the last year · 10 pull requests in review · 23 merged · updated 2026-12-26<!--/live--></sub>
 
 ### Work
 
@@ -42,15 +42,15 @@ I'm Cemil, a computer engineering student. I build **local tools for AI-assisted
   <tr>
     <td valign="top"><!--prs-->
 
-[Read parallel processor request files as UTF-8](https://github.com/openai/openai-cookbook/pull/3173)<br><sub>openai/openai-cookbook · in review</sub>
+[fix(plugin): accept leading UTF-8 byte order marks in helper JSON](https://github.com/openai/codex-security/pull/4357)<br><sub>openai/codex-security · merged</sub>
 
-[fix(validation): accept BOM-prefixed JSON from stdin](https://github.com/openai/codex-security/pull/4329)<br><sub>openai/codex-security · in review</sub>
+[fix(validation): read BOM-prefixed JSON from session stdin](https://github.com/openai/codex-security/pull/4329)<br><sub>openai/codex-security · merged</sub>
+
+[Read parallel processor request files as UTF-8](https://github.com/openai/openai-cookbook/pull/3173)<br><sub>openai/openai-cookbook · in review</sub>
 
 [Sesli görüşme iyileştirmeleri ve ilan ön sayfası](https://github.com/cahitdogan/emlakasistan-vv/pull/16)<br><sub>cahitdogan/emlakasistan-vv · in review</sub>
 
 [TVH-01: NFR-06 test verisi düzeltmesi ve yeniden puanlama](https://github.com/cahitdogan/emlakasistan-vv/pull/15)<br><sub>cahitdogan/emlakasistan-vv · merged</sub>
-
-[v1.1: BUG-01…09 düzeltmeleri, CR-01, retest/regresyon, sesli testler ve raporlar](https://github.com/cahitdogan/emlakasistan-vv/pull/9)<br><sub>cahitdogan/emlakasistan-vv · merged</sub>
 
 <!--/prs--></td>
     <td valign="top"><!--releases-->
