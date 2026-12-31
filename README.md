@@ -4,7 +4,7 @@ I'm Cemil, a computer engineering student. I build **local tools for AI-assisted
 
 **Now:** shipping Tüpte Sen with my team, building my graduation project, and fixing bugs upstream in Hermes Agent and LiteLLM.
 
-<sub><!--live-->325 contributions in the last year · 10 pull requests in review · 23 merged · updated 2026-12-30<!--/live--></sub>
+<sub><!--live-->325 contributions in the last year · 8 pull requests in review · 23 merged · updated 2026-12-31<!--/live--></sub>
 
 ### Work
 
@@ -42,15 +42,15 @@ I'm Cemil, a computer engineering student. I build **local tools for AI-assisted
   <tr>
     <td valign="top"><!--prs-->
 
-[Fix retired image and Live audio calls in Animated Story notebook](https://github.com/google-gemini/cookbook/pull/1717)<br><sub>google-gemini/cookbook · in review</sub>
-
 [fix(anthropic): send an empty signature on unsigned thinking to OpenRouter](https://github.com/NousResearch/hermes-agent/pull/179518)<br><sub>NousResearch/hermes-agent · in review</sub>
 
+[fix(gateway): suppress routine email session-lease wait notices](https://github.com/NousResearch/hermes-agent/pull/146520)<br><sub>NousResearch/hermes-agent · in review</sub>
+
+[fix(kanban): accept a positional task id in diagnostics](https://github.com/NousResearch/hermes-agent/pull/157111)<br><sub>NousResearch/hermes-agent · in review</sub>
+
+[Fix retired image and Live audio calls in Animated Story notebook](https://github.com/google-gemini/cookbook/pull/1717)<br><sub>google-gemini/cookbook · in review</sub>
+
 [fix(curator): exclude pinned skills from LLM review candidate list (#146018)](https://github.com/NousResearch/hermes-agent/pull/146141)<br><sub>NousResearch/hermes-agent · in review</sub>
-
-[fix(plugin): accept leading UTF-8 byte order marks in helper JSON](https://github.com/openai/codex-security/pull/4357)<br><sub>openai/codex-security · merged</sub>
-
-[fix(validation): read BOM-prefixed JSON from session stdin](https://github.com/openai/codex-security/pull/4329)<br><sub>openai/codex-security · merged</sub>
 
 <!--/prs--></td>
     <td valign="top"><!--releases-->
